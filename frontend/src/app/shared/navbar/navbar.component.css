@@ -1,0 +1,51 @@
+.ff-navbar {
+  background: rgba(255, 248, 240, 0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(197, 106, 52, 0.12);
+}
+
+.brand-mark {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--ff-accent), #e89c64);
+  color: white;
+  font-weight: 700;
+}
+
+.navbar-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+}
+
+.nav-link {
+  font-weight: 600;
+  color: rgba(31, 26, 23, 0.8);
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: var(--ff-accent-dark);
+}
+
+.nav-user {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(86, 98, 79, 0.1);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    display: none;
+    padding-top: 1rem;
+  }
+
+  .navbar-collapse.show {
+    display: block;
+  }
+}

@@ -1,0 +1,116 @@
+<section class="page-section">
+  <div class="container">
+    <div class="hero-grid align-items-center">
+      <div class="animate__animated animate__fadeInLeft">
+        <span class="badge-soft mb-3">Фотостудия для портретов, семьи и love story</span>
+        <h1 class="display-5 fw-bold mb-3">FlashFrame создает теплые кадры, которые хочется пересматривать.</h1>
+        <p class="lead text-muted-soft mb-4">
+          У нас можно быстро выбрать услугу, оставить заявку на съемку и получить подтверждение без лишних шагов.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn btn-accent btn-lg rounded-pill px-4" routerLink="/services">Перейти к заказу</a>
+          <a class="btn btn-outline-dark btn-lg rounded-pill px-4" routerLink="/auth">Войти в аккаунт</a>
+        </div>
+      </div>
+
+      <div class="hero-visual section-card surface-glow animate__animated animate__fadeInRight">
+        <img [src]="slides[activeSlide].image" [alt]="slides[activeSlide].title" class="img-fluid hero-main-image">
+        <div class="hero-floating-card">
+          <p class="small text-uppercase mb-2">Сегодня в студии</p>
+          <h3 class="h4 mb-2">{{ slides[activeSlide].title }}</h3>
+          <p class="mb-0 text-muted-soft">{{ slides[activeSlide].description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pb-5">
+  <div class="container">
+    <div class="section-card p-4 p-lg-5">
+      <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+        <div>
+          <span class="badge-soft mb-2">Интерактивный баннер</span>
+          <h2 class="mb-1">Слайдер с ключевыми форматами съемки</h2>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-dark rounded-pill px-3" type="button" (click)="prevSlide()">Назад</button>
+          <button class="btn btn-accent rounded-pill px-3" type="button" (click)="nextSlide()">Вперед</button>
+        </div>
+      </div>
+
+      <div class="slider-stage">
+        <div class="slider-card" *ngFor="let slide of slides; let index = index" [class.active]="index === activeSlide">
+          <img [src]="slide.image" [alt]="slide.title">
+          <div class="slider-overlay">
+            <h3 class="mb-2">{{ slide.title }}</h3>
+            <p class="mb-0">{{ slide.description }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-center gap-2 mt-4">
+        <button
+          class="slider-dot"
+          type="button"
+          *ngFor="let slide of slides; let index = index"
+          [class.active]="index === activeSlide"
+          (click)="setSlide(index)"
+          [attr.aria-label]="'Переключить слайд ' + (index + 1)">
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section pt-0">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4" *ngFor="let advantage of advantages; let index = index">
+        <article class="section-card p-4 advantage-card h-100">
+          <span class="advantage-index">0{{ index + 1 }}</span>
+          <h3 class="h5 mt-3">Почему это удобно</h3>
+          <p class="mb-0 text-muted-soft">{{ advantage }}</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section pt-0">
+  <div class="container">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-6">
+        <div class="section-card p-4 p-lg-5 h-100">
+          <span class="badge-soft mb-3">Изображения и текст</span>
+          <h2 class="mb-3">Живой визуальный стиль студии</h2>
+          <p class="text-muted-soft">
+            На главной странице объединены крупные изображения, анимированный hero-блок, текстовые акценты
+            и плавные hover-эффекты, чтобы сайт ощущался как презентация реальной студии.
+          </p>
+          <div class="gallery-grid mt-4">
+            <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=900&q=80" alt="Студийный портрет">
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80" alt="Световая схема">
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="section-card p-4 p-lg-5 h-100">
+          <span class="badge-soft mb-3">Видео-блок</span>
+          <h2 class="mb-3">Закулисье съемочного процесса</h2>
+          <p class="text-muted-soft">
+            Видео на главной закрывает требование по различному контенту и делает лендинг визуально живее.
+          </p>
+          <div class="ratio ratio-16x9 rounded-4 overflow-hidden mt-4">
+            <iframe
+              src="https://www.youtube.com/embed/ScMzIvxBSi4?si=flashframe"
+              title="FlashFrame studio video"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,148 @@
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+}
+
+.hero-visual {
+  position: relative;
+  padding: 1rem;
+  min-height: 420px;
+  animation: floatIn 1s ease;
+}
+
+.hero-main-image {
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  object-fit: cover;
+  border-radius: 1.35rem;
+}
+
+.hero-floating-card {
+  position: absolute;
+  right: 2rem;
+  bottom: 2rem;
+  max-width: 18rem;
+  padding: 1rem 1.2rem;
+  border-radius: 1.1rem;
+  background: rgba(255, 248, 240, 0.92);
+  box-shadow: var(--ff-shadow);
+}
+
+.slider-stage {
+  position: relative;
+  min-height: 380px;
+}
+
+.slider-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.4rem;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.slider-card.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slider-card img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+}
+
+.slider-overlay {
+  position: absolute;
+  inset: auto 1.25rem 1.25rem 1.25rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 1rem;
+  background: rgba(31, 26, 23, 0.55);
+  color: #fff;
+}
+
+.slider-dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(31, 26, 23, 0.18);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.slider-dot.active,
+.slider-dot:hover {
+  background: var(--ff-accent);
+  transform: scale(1.15);
+}
+
+.advantage-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.advantage-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 45px rgba(56, 39, 25, 0.18);
+}
+
+.advantage-index {
+  display: inline-flex;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.9rem;
+  align-items: center;
+  justify-content: center;
+  background: rgba(197, 106, 52, 0.12);
+  color: var(--ff-accent-dark);
+  font-weight: 700;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 220px;
+  border-radius: 1.2rem;
+  object-fit: cover;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.gallery-grid img:hover {
+  transform: translateY(-4px) scale(1.02);
+  filter: saturate(1.1);
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .slider-card img {
+    height: 300px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}

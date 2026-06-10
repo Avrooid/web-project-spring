@@ -1,0 +1,19 @@
+.auth-switcher {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  border-radius: 999px;
+  background: rgba(31, 26, 23, 0.06);
+}
+
+.auth-switcher .btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.2rem;
+  font-weight: 600;
+}
+
+.auth-switcher .btn.active {
+  background: var(--ff-accent);
+  color: #fff;
+}

@@ -1,0 +1,72 @@
+<section class="page-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-10">
+        <div class="section-card surface-glow p-4 p-lg-5">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+              <span class="badge-soft mb-3">Вход и регистрация</span>
+              <h1 class="mb-3">Личный кабинет для заказа фотосессии</h1>
+              <p class="text-muted-soft mb-4">
+                После входа пользователь может быстро перейти к оформлению заявки, а администратор получает доступ к панели управления.
+              </p>
+              <div class="auth-switcher">
+                <button class="btn" [class.active]="mode === 'login'" type="button" (click)="switchMode('login')">Вход</button>
+                <button class="btn" [class.active]="mode === 'register'" type="button" (click)="switchMode('register')">Регистрация</button>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="alert alert-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+              <div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
+
+              <form *ngIf="mode === 'login'" [formGroup]="loginForm" (ngSubmit)="submitLogin()" novalidate>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label">Email</label>
+                    <input class="form-control form-control-lg" type="email" formControlName="email">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Пароль</label>
+                    <input class="form-control form-control-lg" type="password" formControlName="password">
+                  </div>
+                  <div class="col-12">
+                    <button class="btn btn-accent btn-lg rounded-pill px-4" type="submit" [disabled]="isSubmitting">
+                      {{ isSubmitting ? 'Выполняется вход...' : 'Войти' }}
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <form *ngIf="mode === 'register'" [formGroup]="registerForm" (ngSubmit)="submitRegister()" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Имя</label>
+                    <input class="form-control form-control-lg" type="text" formControlName="name">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Телефон</label>
+                    <input class="form-control form-control-lg" type="tel" formControlName="phone">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    <input class="form-control form-control-lg" type="email" formControlName="email">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Пароль</label>
+                    <input class="form-control form-control-lg" type="password" formControlName="password">
+                  </div>
+                  <div class="col-12">
+                    <button class="btn btn-accent btn-lg rounded-pill px-4" type="submit" [disabled]="isSubmitting">
+                      {{ isSubmitting ? 'Регистрация...' : 'Зарегистрироваться' }}
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
