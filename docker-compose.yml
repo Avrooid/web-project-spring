@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: flashframe-postgres
+    environment:
+      POSTGRES_DB: flashframe
+      POSTGRES_USER: flashframe
+      POSTGRES_PASSWORD: flashframe
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  mailpit:
+    image: axllent/mailpit:v1.20
+    container_name: flashframe-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  postgres-data:

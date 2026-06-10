@@ -1,0 +1,9 @@
+.idea/
+.vscode/
+backend/target/
+frontend/.angular/
+frontend/dist/
+frontend/node_modules/
+frontend/coverage/
+*.log
+.DS_Store
